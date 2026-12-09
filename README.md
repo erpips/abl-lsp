@@ -39,6 +39,22 @@ cargo build --release              # binaire : target/release/abl-lsp
 cargo test
 ```
 
+### Sous Windows (PowerShell)
+
+Prérequis : [rustup](https://rustup.rs) avec la chaîne MSVC (installe les
+Build Tools de Visual Studio, compilateur C compris), Git pour Windows,
+Node.js.
+
+```powershell
+cargo install tree-sitter-cli --version 0.27.2 --locked
+powershell -ExecutionPolicy Bypass -File scripts\generate-grammar.ps1
+cargo build --release              # binaire : target\release\abl-lsp.exe
+cargo test
+```
+
+Sans cette étape, `cargo build` échoue avec « no matching package named
+`tree-sitter-abl` found » : le dossier `vendor/` n'est pas versionné.
+
 Le `src/parser.c` généré pèse ~150 Mo : la première compilation du serveur
 prend une à deux minutes, les suivantes sont rapides.
 
