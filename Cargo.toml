@@ -1,0 +1,23 @@
+[package]
+name = "abl-lsp"
+version = "0.1.0"
+edition = "2024"
+description = "Serveur LSP pour OpenEdge ABL, basé sur tree-sitter-abl"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "abl-lsp"
+path = "src/main.rs"
+
+[dependencies]
+tree-sitter = "0.27"
+tree-sitter-abl = { path = "vendor/tree-sitter-abl" }
+tower-lsp-server = "0.23"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "sync"] }
+dashmap = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"

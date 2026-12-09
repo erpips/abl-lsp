@@ -1,0 +1,5 @@
+DEFINE VARIABLE x AS INTEGER NO-UNDO.
+x = (1 + .
+IF x > 0 THEN DO:
+    MESSAGE "ok".
+MESSAGE "fin".

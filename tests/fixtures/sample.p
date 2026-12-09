@@ -1,0 +1,29 @@
+/* Exemple de procédure ABL */
+DEFINE VARIABLE cNom AS CHARACTER NO-UNDO.
+DEFINE VARIABLE iTotal AS INTEGER NO-UNDO INITIAL 0.
+
+DEFINE TEMP-TABLE ttClient NO-UNDO
+    FIELD CustNum AS INTEGER
+    FIELD Name AS CHARACTER
+    INDEX idxNum IS PRIMARY CustNum.
+
+DEFINE BUFFER bClient FOR ttClient.
+
+FUNCTION Double RETURNS INTEGER (INPUT piVal AS INTEGER):
+    RETURN piVal * 2.
+END FUNCTION.
+
+PROCEDURE CalculerTotal:
+    DEFINE INPUT PARAMETER piBase AS INTEGER NO-UNDO.
+    DEFINE OUTPUT PARAMETER piRes AS INTEGER NO-UNDO.
+    DEFINE VARIABLE iLocal AS INTEGER NO-UNDO.
+    iLocal = Double(piBase).
+    piRes = iLocal + iTotal.
+END PROCEDURE.
+
+cNom = "Bonjour".
+RUN CalculerTotal (INPUT 21, OUTPUT iTotal).
+FOR EACH ttClient:
+    DISPLAY ttClient.Name cNom.
+END.
+MESSAGE iTotal VIEW-AS ALERT-BOX.

@@ -1,0 +1,80 @@
+{
+  "name": "abl-lsp-client",
+  "displayName": "ABL LSP (client)",
+  "description": "Client VS Code pour le serveur abl-lsp (OpenEdge ABL)",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:abl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "abl",
+        "aliases": [
+          "OpenEdge ABL",
+          "abl"
+        ],
+        "extensions": [
+          ".p",
+          ".cls",
+          ".i",
+          ".w"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "ABL LSP",
+      "properties": {
+        "ablLsp.serverPath": {
+          "type": "string",
+          "default": "abl-lsp",
+          "description": "Chemin de l'exécutable abl-lsp (par défaut, cherché dans le PATH)."
+        },
+        "ablLsp.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace des échanges LSP dans le panneau Sortie."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "ablLsp.restart",
+        "title": "ABL LSP : redémarrer le serveur"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.91.0",
+    "typescript": "^5.9.0",
+    "@vscode/vsce": "^3.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://example.invalid/abl-lsp"
+  }
+}

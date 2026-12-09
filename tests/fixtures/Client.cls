@@ -1,0 +1,24 @@
+USING Progress.Lang.*.
+
+CLASS demo.Client INHERITS BaseObject IMPLEMENTS IPrintable:
+    DEFINE PUBLIC PROPERTY Nom AS CHARACTER NO-UNDO GET. SET.
+    DEFINE PRIVATE VARIABLE iCompteur AS INTEGER NO-UNDO.
+    DEFINE PUBLIC EVENT Modifie SIGNATURE VOID (INPUT pcChamp AS CHARACTER).
+
+    CONSTRUCTOR PUBLIC Client (INPUT pcNom AS CHARACTER):
+        Nom = pcNom.
+    END CONSTRUCTOR.
+
+    METHOD PUBLIC VOID Incrementer ():
+        DEFINE VARIABLE iPas AS INTEGER NO-UNDO INITIAL 1.
+        iCompteur = iCompteur + iPas.
+        Afficher().
+    END METHOD.
+
+    METHOD PRIVATE VOID Afficher ():
+        MESSAGE Nom iCompteur.
+    END METHOD.
+
+    DESTRUCTOR PUBLIC Client ():
+    END DESTRUCTOR.
+END CLASS.
