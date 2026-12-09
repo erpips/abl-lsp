@@ -75,6 +75,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://example.invalid/abl-lsp"
+    "url": "https://github.com/erpips/abl-lsp"
   }
 }
